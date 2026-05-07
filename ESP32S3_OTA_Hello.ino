@@ -13,10 +13,8 @@
 #include <HTTPUpdate.h>
 
 // --------- WiFi ----------
-static const char *WIFI_SSID = "CAT-2.4G";
-static const char *WIFI_PASSWORD = "qwertyuiop";
-// static const char* WIFI_SSID = "BzLv15ProMax";
-// static const char* WIFI_PASSWORD = "12341234";
+static const char* WIFI_SSID = "SSID name";
+static const char* WIFI_PASSWORD = "password";
 
 
 // --------- Firmware meta ----------
@@ -28,11 +26,9 @@ static const char *GREETING = "helloCloud";
 //   latest: .../releases/latest/download/<filename>.bin
 //   tag:    .../releases/download/<tag>/<filename>.bin
 // (Release links return HTTP 302; setFollowRedirects below is required.)
-static const char *UPDATE_URL =
-    "https://github.com/JasonWong08/serial-cpu-freqs/releases/download/v1.1.0/serial-cpu-freqs.ino.bin";
-    // "https://github.com/borntoleave/tryOTA/releases/latest/download/ESP32S3_OTA_Hello.ino.bin";
-    // https://github.com/borntoleave/tryOTA/releases/<latest>/download/ESP32S3_OTA_Hello.ino.bin";
-    // https://github.com/borntoleave/tryOTA/releases/download/1.0.0/ESP32S3_OTA_Hello.ino.bin";
+// static const char *UPDATE_URL =
+//     "https://github.com/JasonWong08/ESP32S3_OTA_Hello/releases/latest/download/ESP32S3_OTA_Hello.ino.bin";
+static const char *UPDATE_URL = "https://ota-handler.jarodwang1981.workers.dev/";     // your-worker-name.your-subdomain.workers.dev
 
 static WiFiClientSecure secureClient;
 
@@ -82,7 +78,10 @@ static void tryOtaFromUrl() {
   httpUpdate.setFollowRedirects(HTTPC_FORCE_FOLLOW_REDIRECTS);
 
   // ESP32 Arduino 3.x: update(WiFiClient &client, const String &url, ...)
-  t_httpUpdate_return ret = httpUpdate.update(secureClient, UPDATE_URL);
+  // 在 URL 后面带上当前固件版本参数
+  String workerUrl = "https://ota-handler.jarodwang1981.workers.dev/?current_ver=" + String(FIRMWARE_VERSION);
+  t_httpUpdate_return ret = httpUpdate.update(secureClient, workerUrl);
+  // t_httpUpdate_return ret = httpUpdate.update(secureClient, UPDATE_URL);
   switch (ret) {
     case HTTP_UPDATE_FAILED:
       Serial.printf("OTA failed: %s\n", httpUpdate.getLastErrorString().c_str());

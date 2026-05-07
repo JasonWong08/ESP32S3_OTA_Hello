@@ -1,0 +1,3 @@
+name = "ota-handler"                 # 在 Cloudflare 控制台看到的 Worker 名称
+main = "index.js"                    # 入口文件指向你的代码文件
+compatibility_date = "2026-05-07"    # 使用的 API 版本日期
