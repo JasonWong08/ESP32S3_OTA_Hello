@@ -2,7 +2,7 @@ export default {
   async fetch(request) {
 	const GITHUB_USER = "JasonWong08";
     const REPO = "ESP32S3_OTA_Hello";
-    const FILE_NAME = "ESP32S3_OTA_Hello.ino.bin;
+    const FILE_NAME = "ESP32S3_OTA_Hello.ino.bin";
 
     const { searchParams } = new URL(request.url);
     const currentVer = searchParams.get('current_ver');
